@@ -1,0 +1,464 @@
+\documentclass[a4paper]{arrowhead}
+
+\usepackage[yyyymmdd]{datetime}
+\usepackage{etoolbox}
+\usepackage[utf8]{inputenc}
+\usepackage{multirow}
+
+\renewcommand{\dateseparator}{-}
+
+%% Special references
+\newcommand{\fref}[1]{{\textcolor{ArrowheadBlue}{\hyperref[sec:functions:#1]{#1}}}}
+\newcommand{\mref}[1]{{\textcolor{ArrowheadPurple}{\hyperref[sec:model:#1]{#1}}}}
+\newcommand{\pdef}[1]{{\textcolor{ArrowheadGrey}{#1\label{sec:model:primitives:#1}\label{sec:model:primitives:#1s}\label{sec:model:primitives:#1es}}}}
+\newcommand{\pref}[1]{{\textcolor{ArrowheadGrey}{\hyperref[sec:model:primitives:#1]{#1}}}}
+
+\newrobustcmd\fsubsection[3]{
+  \addtocounter{subsection}{1}
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}function \textcolor{ArrowheadBlue}{#1}}
+  \renewcommand*{\do}[1]{\rref{##1},\ }
+  \subsection*{
+    \thesubsection\quad
+    operation
+    \textcolor{ArrowheadBlue}{#1}
+    (\notblank{#2}{\mref{#2}}{})
+    \notblank{#3}{: \mref{#3}}{}
+  }
+  \label{sec:functions:#1}
+}
+\newrobustcmd\msubsection[2]{
+  \addtocounter{subsection}{1}
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1 \textcolor{ArrowheadPurple}{#2}}
+  \subsection*{\thesubsection\quad#1 \textcolor{ArrowheadPurple}{#2}}
+  \label{sec:model:#2} \label{sec:model:#2s} \label{sec:model:#2es}
+}
+%%
+
+\begin{document}
+
+%% Arrowhead Document Properties
+\ArrowheadTitle{ShopFloor Weld SoS Architecture} % XXX = SystemName e.g. Service Registry HTTP/TLS/JSON}
+\ArrowheadType{System Description}
+\ArrowheadTypeShort{SoSD}
+\ArrowheadVersion{1.0.0} % Arrowhead version X.Y.Z, e..g. 4.4.1
+\ArrowheadDate{\today}
+\ArrowheadAuthor{Adesijibomi Aderinto} % Corresponding author e.g. Jerker Delsing
+\ArrowheadStatus{PROTOTYPE} % e..g. RELEASE, RELEASE CONDIDATE, PROTOTYPE
+\ArrowheadContact{adeade-4@student.ltu.se} % Email of corresponding author
+\ArrowheadFooter{\href{www.arrowhead.eu}{www.arrowhead.eu}}
+\ArrowheadSetup
+%%
+
+%% Front Page
+\begin{center}
+  \vspace*{1cm}
+  \huge{\arrowtitle}
+
+  \vspace*{0.2cm}
+  \LARGE{\arrowtype}
+  \vspace*{1cm}
+
+  %\Large{Service ID: \textit{"\arrowid"}}
+  \vspace*{\fill}
+
+  % Front Page Image
+  %\includegraphics{figures/TODO}
+
+  \vspace*{1cm}
+  \vspace*{\fill}
+
+  % Front Page Abstract
+  \begin{abstract}
+    This is the template for System of Systems Description (SoSD document)
+    according to the Eclipse Arrowehad documentation structure. 
+  \end{abstract}
+
+  \vspace*{1cm}
+
+%   \scriptsize
+%   \begin{tabularx}{\textwidth}{l X}
+%     \raisebox{-0.5\height}{\includegraphics[width=2cm]{figures/artemis_logo}} & {ARTEMIS Innovation Pilot Project: Arrowhead\newline
+%     THEME [SP1-JTI-ARTEMIS-2012-AIPP4 SP1-JTI-ARTEMIS-2012-AIPP6]\newline
+%     [Production and Energy System Automation Intelligent-Built environment and urban infrastructure for sustainable and friendly cities]}
+%   \end{tabularx}
+%   \vspace*{-0.2cm}
+ \end{center}
+
+\newpage
+%%
+
+%% Table of Contents
+\tableofcontents
+\newpage
+%%
+
+\section{Overview}
+\label{sec:overview}
+\color{red}
+This document describes the weld application system of systems (SoS), which provides a descirption of the functional 
+and non functional entities involved in the shopfloor operation of welds and employing the use of artificial intelligence vision system 
+to determine the weld quality by using using trained data of defects in the shopfloor production process to predict the weld quality.
+ 
+
+\color{black}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/weldLocalCloudSequenceDiagram}
+  \caption{\color{red} EXAMPLE:
+    Information model as a UML activity diagram.
+    Describes a simple process of weld operation.
+    \color{black}
+  }
+  \label{fig:weldLocalCloudSequenceDiagram}
+\end{figure}
+
+
+\color{black}
+
+The rest of this document is organized as follows.
+In Section \ref{sec:prior_art}, we reference major prior art capabilitites
+of the SoS.
+In Section \ref{sec:use}, we the intended usage of the SoS.
+In Section \ref{sec:properties}, we describe fundmental properties
+provided by the SoS.
+In Section \ref{sec:delimitations}, we describe de-limitations of capabilitites
+ofn the SoS.
+In Section \ref{sec:services}, we describe the microsystem (abstract
+level with references to their SysDs) which
+constitutes the SoS.
+In Section \ref{sec:security}, we describe the security capabilitites
+of the SoS.
+
+\newpage
+
+\subsection{Significant Prior Art}
+\label{sec:prior_art}
+
+\color{red}
+Describe significant prior art which provides the
+foundation for the SoS - May be omitted for simple services
+\color{black}  
+
+\subsection{How This SoS Is Meant to Be Used}
+\label{sec:use}
+
+\color{red}
+The System of Systems (SoS) integrates multiple autonomous local systems, the Weld Application, 
+Batch Management, and AI Vision Control to form a federated shopfloor manufacturing environment. 
+It enables distributed job execution, intercloud service discovery
+
+\color{black}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/WeldingApplicationSystems_LocalCloud}
+  \caption{\color{red} EXAMPLE:
+    Information model as a UML activity diagram.
+    Describes the process of weld application local cloud.
+    \color{black}
+  }
+  \label{fig:WeldingApplicationSystems_LocalCloud}
+\end{figure}
+
+\color{black} 
+
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/BatchManagementLocalCloud}
+  \caption{\color{red} EXAMPLE:
+    Information model as a UML activity diagram.
+    Describes the process of batch management of cans loading in a cloud.
+    \color{black}
+  }
+  \label{fig:BatchManagementLocalCloudd}
+\end{figure}
+
+\color{black}  
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/AI_Vision_Local_Cloud}
+  \caption{\color{red} EXAMPLE:
+    Information model as a UML activity diagram.
+    Describes the AI vision system local clouds.
+    \color{black}
+  }
+  \label{fig:AI_Vision_Local_Cloud}
+\end{figure}
+
+\color{black} 
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/IntercloudDiscovery}
+  \caption{\color{red} EXAMPLE:
+    Information model as a UML activity diagram.
+    Describes the process of interconnectivity of clouds.
+    \color{black}
+  }
+  \label{fig:IntercloudDiscovery}
+\end{figure}
+
+\color{black} 
+
+\clearpage
+
+\subsection{SoS functionalities and properties}
+\label{sec:properties}
+
+\color{red}
+
+\subsubsection {Functional properties of the SoS}
+
+\begin{itemize}
+\item Weld Application Local System
+The Weld Application System provides core welding services such as weld job execution, 
+operation control (\texttt{start}, \texttt{stop}, \texttt{pause}, \texttt{resume}), 
+and mode configuration. It registers its services with the Local Service Registry 
+and exposes them to other local and intercloud systems through the Service Gateway. 
+It interacts with the Batch Management System to receive job scheduling instructions 
+and reports operational status for monitoring.
+
+\item Batch Management Local System
+The Batch Management System coordinates production scheduling across local and remote systems. 
+It maintains a queue of weld jobs, dispatches tasks to available welding systems, and 
+tracks execution states. It interacts with both the Service Registry and the Authorization 
+system to validate and assign workloads. The system ensures optimal utilization of resources 
+and compliance with production timelines.
+
+\item AI Vision Control Local System
+The AI Vision Control System provides intelligent weld seam monitoring and analysis. 
+It captures image data from the weld area, processes it using trained neural models, 
+and identifies defects or anomalies. The results are communicated to the Weld Application 
+System for process adjustment and to the Batch Management System for quality reporting. 
+In a federated setup, the system trains models locally and dispatches updates to other 
+clouds through the Intercloud Discovery service.
+
+\item Intercloud Discovery and Communication
+The Intercloud Discovery layer connects all local systems (Welding, Batch Management, and AI Vision) 
+through a federated gateway tunnel.This layer supports: Service registration and lookup between cloud,
+Secure tunneling of control and data flows, Dynamic service binding for distributed coordination,
+Interoperability between heterogeneous local clouds.
+\end{itemize}
+\subsubsection {Configurational properties of the SoS}
+
+\begin{itemize}
+\item UML configuration backups are taken and exported daily to remote backup servers.
+\end{itemize}
+
+\subsubsection {Data stored by the individual microsystem }
+\begin{itemize}
+\item Service registry endpoints: Define where local and intercloud services are registered and discovered.
+\item Gatekeeper configuration: Manages intercloud tunnels, certificates, andtrust relationships.
+\item Job scheduling parameters: Configure batch job priorities and resource allocations.
+\item Model deployment settings: Specify how AI models are synchronized and updated across federated clouds.
+\item Weld applications parameters and endpoints
+\item Quality control and service endoints
+\item Service orchestration rules and policies
+\end{itemize}
+
+
+
+\clearpage
+
+\subsubsection {Stateful or stateless}
+\begin{itemize} 
+\item This section describes whether each service preserves internal state (stateful) 
+or operates independently per request (stateless).
+\end{itemize}
+
+\begin{table}[ht!]
+\begin{tabularx}{\textwidth}{| p{8cm} | p{3cm} | X |} \hline
+\rowcolor{gray!33} Field & Type      & Reason  \\ \hline
+startWeld(job: WeldJob)          & Stateful  &    Maintains session data for a specific weld job. \\ \hline              
+stopWeld(jobId: WeldJob)          & Stateful  &    Refers to an existing session.  \\ \hline                                    
+pauseWeld(jobId: WeldJob)           & Stateful  &    Needs stored context. \\ \hline                                       
+measureDepth(scanData: ImageData)         & Stateless  &    Pure computation on input data. \\ \hline                    
+performMaintenanceCheck()MaintenanceReport           & Stateful    &  Maintains context about previous maintenance cycles. \\ \hline                       
+registerWithServiceRegistry()            & Stateful    &  Performs registration. \\ \hline 
+authenticate()Boolean             & Stateless  &  Maintains a session or token-based authentication state. \\ \hline                  
+publishEvent()Boolean    & Stateless   &  Simply broadcasts data. \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\color{black}  
+
+\subsection{Important Delimitations}
+\label{sec:delimitations}
+
+\color{red}
+The proposed welding application System-of-Systems (SoS) enables automated and interoperable welding operations 
+within a production shopfloor environment. It integrates multiple subsystems — such as Welding application, 
+weld batch application management and AI vision management for predicting weld quality. 
+Implemented interoperability through service-based communication using the Arrowhead Framework.
+
+The proposed welding application System-of-Systems (SoS) does not handle network configurations, hardware orchestrations
+were applicable, It assumes reliable network and infrastructure; the SoS does not manage physical network setups or failover mechanisms.
+\color{black}  
+
+
+
+\newpage
+
+\section{Services}
+\label{sec:services}
+
+\color{red}
+This section describes consumed and produced service.
+In particular, each subsection names a prodiuced or consumed service
+indicating the different capabilities and associated interfaces of the
+service. Reference to the appropriate SD document shall be made.
+
+\subsection{Produced service}
+Refereing to figure 3 and figure 4, produced services are services with connectors without 
+an arrow pointing to the named fullport.
+
+\begin{itemize}
+\item weldOperation: SD used for weld opertaions
+\item weldMonitor: SD used for weld opertaions monitor
+\item weldOperationHTTP: IDD white box implementation for weld opertaions
+\item weldMonitorHTTP: IDD white box implementation weld opertaions monitor
+\item jobSchedulerOperation: SD used for weld job management opertaions
+\item jobSchedulerMonitor: SD used for weld job management monitor
+\item jobSchedulerOperationHTTP: IDD white box implementation weld job management opertaions
+\item jobSchedulerMonitorHTTP: IDD white box implementation weld job management monitor
+\item qualityMonitor: SD used for quality control operations
+\item qualityOperationsHTTP: IDD white box implementation for quality control operations
+\item qualityMonitorHTTP: IDD white box implementation for quality control monitor
+\item robortArmMonitor: SD used for quality robort arm movement operations
+\item robortArmOperationHTTP: IDD white box implementation for quality robort arm movement operations
+\item robortArmMonitorHTTP: IDD white box implementation for quality robort arm movement monitor
+\item hmiOperation: SD used for hardware management and maintenance operations
+\item hmiOperationHTTP: IDD white box implementation for hardware management and maintenance operations
+\item qrcode: SD used for scanning QR codes on batches
+\item storage: SD used for storage of batches
+\item qrCodeHTTP: IDD white box implementation for scanning QR codes on batches
+\item storageHTTP: IDD white box implementation for storage of batches
+\end{itemize}
+
+\subsection{Consumed services}
+Refereing to figure 3 and figure 4, consumer services are services with connectors with 
+a solid arrow pointing to the named fullport.
+
+\begin{itemize}
+\item weldManagementServiceDiscovery: SD used for weld application system registration
+\item weldManagementServiceOrchestration: SD used for managing service orchestrations and rules
+\item weldManagementGetPublicKey: SD used for assigning public keys for authentication
+\item weldManagementServiceDiscoveryHTTP: IDD white box implementation for weld application system registration 
+\item weldManagementGetPublicKeyHTTP: IDD white box implementation for assigning public keys for weld application system authentication
+\item weldManagementServiceOrchestrationHTTP: IDD white box implementation managing weld application system service orchestrations and rules
+\item jobSchedulerManagementServiceDiscovery: SD used for weld job management for application system registration
+\item jobScheduleManagementServiceOrchestration: SD used for weld job management for managing service orchestrations and rules
+\item jobschedulerManagementGetPublicKey: SD used for weld job management for assigning public keys for authentication
+\item JobSchedulerManagementServiceDiscoveryHTTP: IDD white box implementation weld job management application system registration 
+\item jobSchedulerManagementGetPublicKeyHTTP: IDD white box implementation weld job management for assigning public keys for authentication
+\item jobScheduleManagementServiceOrchestrationHTTP: IDD white box implementation weld job management for managing service orchestrations and rules
+\item qualityOperations: SD used for quality control opertaions and AI local training
+\item qualityManagementServiceDiscovery: SD used for quality and control application system registration
+\item qualityManagementServiceOrchestration: SD used for quality and control service orchestrations and rules
+\item qualityManagementGetPublicKey: SD used for quality and control assigning public keys for authentication
+\item qualityManagementServiceDiscoveryHTTP: IDD white box implementation quality and control application system registration
+\item qualityManagementServiceOrchestrationHTTP: IDD white box implementation quality and control service orchestrations and rules
+\item qualityManagementGetPublicKeyHTTP: IDD white box implementation quality and control assigning public keys for authentication
+\item robortArmOperation: SD used for robort arm movement operations
+\item robortArmManagementServiceDiscovery: SD used for robort arm movement system registration
+\item robortArmManagementServiceOchestartion: SD used for robort arm movement service orchestrations and rules
+\item robortArmManagementGetPublicKey: SD used for for robort arm movement assigning public keys for authentication
+\item robortManagementGetPublicKeyHTTP: IDD white box implementation robort arm movement assigning public keys for authentication
+\item robortArmManagementServiceOchestrationHTTP: IDD white box implementation robort arm movement service orchestrations and rules
+\item robortArmManagementServiceDiscovery: IDD white box implementation robort arm movement system registration
+\item hmiManagementServiceDiscovery: SD used for hardware management and maintenance system registration
+\item hmiManagementServiceOrchestration: SD used for hardware management and maintenance service orchestrations and rules
+\item hmiManagementGetPublicKey: SD used for hardware management and maintenance assigning public keys for authentication
+\item hmiManagementServiceDiscoveryHTTP: IDD white box implementation hardware management and maintenance system registration
+\item hmiManagementGetPublicKey: IDD white box implementation hardware management and maintenance assigning public keys for authentication
+\item batchManagementGetPublicKey: SD used for managning weld batches operations
+\item batchManagementServiceOrchestration: SD used for managning weld batches service orchestrations and rules
+\item batchManagementServiceDiscovery: SD used for managning weld batches system registration
+\item batchManagementQualityControl: SD used for managning weld batche quality control
+\item batchManagementQualityControlHTTP: IDD white box implementation managning weld batche quality control
+\item batchManagementGetPublicKeyHTTP: IDD white box implementation assigning public keys for authentication
+\item batchManagementServiceOrchestrationHTTP: IDD white box implementation service orchestrations and rules
+\item batchManagementServiceDiscoveryHTTP: IDD white box implementation system registration  for managning weld batches
+\item weldSeamVisionManagementGetPublicKey: SD for artificial intelligence system assigning public keys for authentication
+\item weldSeamVisionManagementServiceDiscovery: SD for artificial intelligence system registration
+\item weldSeamVisionManagementServiceOrchestration: SD for artificial intelligence system service orchestrations and rules
+\item federationCoordinator: SD for artificial intelligence system for pushing latent embeddings for training of models
+\item weldSeamVisionManagementGetPublicKeyHTTP: IDD white box implementation for artificial intelligence system assigning public keys for authentication
+\item weldSeamVisionManagementServiceDiscoveryHTTP: IDD white box implementation for artificial intelligence system system registration
+\item weldSeamVisionManagementServiceOrchestrationHTTP: IDD white box implementation for artificial intelligence system service orchestrations and rules 
+\end{itemize}
+
+\color{black}
+
+
+
+
+\newpage
+
+\section{Security}
+\label{sec:security}
+
+
+\color{red}
+Overview of security level chosen for the system
+
+The follwoing bullets should be covered 
+\begin{itemize}
+\item  Un-secure mode can be used primarily during testing, services are discoverable and callable without 
+enforced authentication or encryption.
+\item All inter-system communications are secured via mutual authentication, TLS encryption, 
+and token-based authorization managed by arrowhead compliant authorization system.
+\item Certificates must be issued by a trusted Certificate Authority (CA) within the Arrowhead domain.
+\end{itemize}
+
+\subsection {Security model}
+The following points should be described:
+\begin{itemize}
+\item HTTPS primary protocol for secure mode operations, MQTT message-based interfaces for asynchronous data exchange.
+\item Transport Layer Security is used to encrypt all communication between system components.
+\item All systems is assigned a unique certificate issued by the Arrowhead Certificate Authority (CA).
+\item Registered and approved consumers or producers can invoke a service, system validates arrowheadTokens before executing any service.
+\end{itemize}
+
+For Arrowhead certificate profile
+see github.com/eclipse-arrowhead/documentation
+\color{black}
+
+
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{bibliography}
+
+\newpage
+
+\section{Revision History}
+\subsection{Amendments}
+
+\color{red}
+Revision history and Quality assurance as per examples below
+\color{black}
+
+\noindent\begin{tabularx}{\textwidth}{| p{1cm} | p{3cm} | p{2cm} | X | p{4cm} |} \hline
+\rowcolor{gray!33} No. & Date & Version & Subject of Amendments & Author \\ \hline
+
+1 & 2023-08- 10 & \arrowversion & & Jerker Delsing \\ \hline
+2 & & & & \\ \hline
+3 & & & & \\ \hline
+
+\end{tabularx}
+
+\subsection{Quality Assurance}
+
+\noindent\begin{tabularx}{\textwidth}{| p{1cm} | p{3cm} | p{2cm} | X |} \hline
+\rowcolor{gray!33} No. & Date & Version & Approved by \\ \hline
+
+1 & 2022-01-10 & \arrowversion  &  \\ \hline
+
+\end{tabularx}
+
+\end{document}

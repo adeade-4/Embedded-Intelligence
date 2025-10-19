@@ -1,0 +1,316 @@
+\documentclass[a4paper]{arrowhead}
+
+\usepackage[yyyymmdd]{datetime}
+\usepackage{etoolbox}
+\usepackage[utf8]{inputenc}
+\usepackage{multirow}
+
+\renewcommand{\dateseparator}{-}
+
+%% Special references
+\newcommand{\fref}[1]{{\textcolor{ArrowheadBlue}{\hyperref[sec:functions:#1]{#1}}}}
+\newcommand{\mref}[1]{{\textcolor{ArrowheadPurple}{\hyperref[sec:model:#1]{#1}}}}
+\newcommand{\pdef}[1]{{\textcolor{ArrowheadGrey}{#1\label{sec:model:primitives:#1}\label{sec:model:primitives:#1s}\label{sec:model:primitives:#1es}}}}
+\newcommand{\pref}[1]{{\textcolor{ArrowheadGrey}{\hyperref[sec:model:primitives:#1]{#1}}}}
+
+\newrobustcmd\fsubsection[3]{
+  \addtocounter{subsection}{1}
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}function \textcolor{ArrowheadBlue}{#1}}
+  \renewcommand*{\do}[1]{\rref{##1},\ }
+  \subsection*{
+    \thesubsection\quad
+    operation
+    \textcolor{ArrowheadBlue}{#1}
+    (\notblank{#2}{\mref{#2}}{})
+    \notblank{#3}{: \mref{#3}}{}
+  }
+  \label{sec:functions:#1}
+}
+\newrobustcmd\msubsection[2]{
+  \addtocounter{subsection}{1}
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1 \textcolor{ArrowheadPurple}{#2}}
+  \subsection*{\thesubsection\quad#1 \textcolor{ArrowheadPurple}{#2}}
+  \label{sec:model:#2} \label{sec:model:#2s} \label{sec:model:#2es}
+}
+%%
+
+\begin{document}
+
+%% Arrowhead Document Properties
+\ArrowheadTitle{Weld System SysD} % XXX = SystemName e.g. Service Registry HTTP/TLS/JSON}
+\ArrowheadType{System Description}
+\ArrowheadTypeShort{SysD}
+\ArrowheadVersion{1.0.0} % Arrowhead version X.Y.Z, e..g. 4.4.1
+\ArrowheadDate{\today}
+\ArrowheadAuthor{Adesijibomi Aderinto} % Corresponding author e.g. Jerker Delsing
+\ArrowheadStatus{PROTOTYPE} % e..g. RELEASE, RELEASE CONDIDATE, PROTOTYPE
+\ArrowheadContact{adeade-4@student.ltu.se} % Email of corresponding author
+\ArrowheadFooter{\href{www.arrowhead.eu}{www.arrowhead.eu}}
+\ArrowheadSetup
+%%
+
+%% Front Page
+\begin{center}
+  \vspace*{1cm}
+  \huge{\arrowtitle}
+
+  \vspace*{0.2cm}
+  \LARGE{\arrowtype}
+  \vspace*{1cm}
+
+  %\Large{Service ID: \textit{"\arrowid"}}
+  \vspace*{\fill}
+
+  % Front Page Image
+  %\includegraphics{figures/TODO}
+
+  \vspace*{1cm}
+  \vspace*{\fill}
+
+  % Front Page Abstract
+  \begin{abstract}
+    This is the template for System Description (SysD document)
+    according to the Eclipse Arrowehad documentation structure. 
+  \end{abstract}
+
+  \vspace*{1cm}
+
+%   \scriptsize
+%   \begin{tabularx}{\textwidth}{l X}
+%     \raisebox{-0.5\height}{\includegraphics[width=2cm]{figures/artemis_logo}} & {ARTEMIS Innovation Pilot Project: Arrowhead\newline
+%     THEME [SP1-JTI-ARTEMIS-2012-AIPP4 SP1-JTI-ARTEMIS-2012-AIPP6]\newline
+%     [Production and Energy System Automation Intelligent-Built environment and urban infrastructure for sustainable and friendly cities]}
+%   \end{tabularx}
+%   \vspace*{-0.2cm}
+ \end{center}
+
+\newpage
+%%
+
+%% Table of Contents
+\tableofcontents
+\newpage
+%%
+
+\section{Overview}
+\label{sec:overview}
+\color{red}
+This document describes the welding system, which provides welding operations, weld welding monitor and weld management.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/WeldSystem_UseCaseDiagram}
+  \caption{\color{red} EXAMPLE:
+    Information model as a UML use case diagram.
+    Describes a simple process of weld operation with AI vision.
+    \color{black}
+  }
+  \label{fig:WeldSystem_UseCaseDiagram}
+\end{figure}
+
+\color{black}
+
+The rest of this document is organized as follows.
+In Section \ref{sec:prior_art}, we reference major prior art capabilitites
+of the system.
+In Section \ref{sec:use}, we the intended usage of the system.
+In Section \ref{sec:properties}, we describe fundmental properties
+provided by the system.
+In Section \ref{sec:delimitations}, we describe de-limitations of capabilitites
+ofn the system.
+In Section \ref{sec:services}, we describe the abstract service
+functions consumed or produced by the system.
+In Section \ref{sec:security}, we describe the security capabilitites
+of the system.
+
+\newpage
+
+\subsection{Significant Prior Art}
+\label{sec:prior_art}
+
+\color{red}
+Describe significant prior art which provides the
+foundation for the system - May be omitted for simple services
+\color{black}  
+
+\subsection{How This System Is Meant to Be Used}
+\label{sec:use}
+
+\color{red}
+The Weld System SysD is designed to coordinate, execute, and monitor automated welding operations 
+within a production shopfloor manufacturing environment. It operates as part of an 
+Arrowhead-compliant System-of-Systems (SoS), where subsystems communicate through secure service interfaces.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/weldSystem_SysD}
+  \caption{\color{red} EXAMPLE:
+    Information model as a UML block diagram.
+    Describes a system of weld SysD structural despcription.
+    \color{black}
+  }
+  \label{fig:weldSystem_SysD}
+\end{figure}
+
+
+\color{black}  
+
+\subsection{System functionalities and properties}
+\label{sec:properties}
+
+\color{red}
+
+\subsubsection {Functional properties of the system}
+\begin{itemize}
+\item Weld Operation: Executes and controls welding processes, 
+managing start, stop, and pause commands while ensuring safe, real-time control.
+\item Weld Monitor: Observes weld quality using sensor and AI data, generating real-time alerts and quality reports.
+\item Weld Management: Coordinates and schedules welding jobs, orchestrating operations and tracking overall 
+production status.
+\end{itemize}
+
+\subsubsection {Configuration of system properties}
+\begin{itemize}
+\item UML configuration backups are taken and exported daily to remote backup servers.
+\end{itemize}
+
+
+\subsubsection {Data stored by the system}
+\begin{itemize}
+\item Service registry endpoints: Define where local services are registered and discovered.
+\item Job scheduling parameters: Configure batch job priorities and resource allocations.
+\item Weld applications parameters and endpoints
+\item Quality control and service endoints
+\item Service orchestration rules and policies
+\end{itemize} 
+
+
+\subsubsection {Stateful or stateless}
+\begin{itemize} 
+\item states preserved, functional and non-functional
+\end{itemize}  
+\color{black}  
+
+\begin{table}[ht!]
+\begin{tabularx}{\textwidth}{| p{8cm} | p{3cm} | X |} \hline
+\rowcolor{gray!33} Field & Type      & Reason  \\ \hline
+startWeld(job: WeldJob)          & Stateful  &    Maintains session data for a specific weld job. \\ \hline              
+stopWeld(jobId: WeldJob)          & Stateful  &    Refers to an existing session.  \\ \hline                                    
+pauseWeld(jobId: WeldJob)           & Stateful  &    Needs stored context. \\ \hline                                       
+measureDepth(scanData: ImageData)         & Stateless  &    Pure computation on input data. \\ \hline                    
+performMaintenanceCheck()MaintenanceReport           & Stateful    &  Maintains context about previous maintenance cycles. \\ \hline                       
+registerWithServiceRegistry()            & Stateful    &  Performs registration. \\ \hline 
+authenticate()Boolean             & Stateless  &  Maintains a session or token-based authentication state. \\ \hline                  
+publishEvent()Boolean    & Stateless   &  Simply broadcasts data. \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\subsection{Important Delimitations}
+\label{sec:delimitations}
+
+\color{red}
+The Weld System addresses the automation and supervision of welding processes by integrating weld operation, 
+monitoring, and management functions. It solves issues related to process control, quality assurance, 
+and production coordination through real-time data exchange and AI-assisted evaluation.
+
+However, the system does not handle the physical welding hardware design, low-level machine firmware, 
+or external factory logistics and maintenance scheduling.
+
+\color{black}  
+
+
+
+\newpage
+
+\section{Services}
+\label{sec:services}
+
+\color{red}
+This section describes consumed and produced service.
+In particular, each subsection names a prodiuced or consumed service
+indicating the different capabilities and associated interfaces of the
+service. Reference to the appropriate SD document shall be made.
+
+\subsection{Produced service}
+\begin{itemize}
+\item weldOperation: SD used for weld opertaions
+\item weldMonitor: SD used for weld opertaions monitor
+\end{itemize}
+
+\subsection{Consumed services}
+\begin{itemize}
+\item weldManagementServiceDiscovery: SD used for weld application system registration
+\item weldManagementServiceOrchestration: SD used for managing service orchestrations and rules
+\item weldManagementGetPublicKey: SD used for assigning public keys for authentication
+\end{itemize}
+
+\color{black}
+
+
+
+
+\newpage
+
+\section{Security}
+\label{sec:security}
+
+
+\color{red}
+Overview of security level chosen for the system
+
+The follwoing bullets should be covered 
+\begin{itemize}
+\item  Un-secure mode can be used primarily during testing, services are discoverable and callable without 
+enforced authentication or encryption.
+\item All inter-system communications are secured via mutual authentication, TLS encryption, 
+and token-based authorization managed by arrowhead compliant authorization system.
+\item Certificates must be issued by a trusted Certificate Authority (CA) within the Arrowhead domain.
+\end{itemize}
+
+\subsection {Security model}
+The following points should be described:
+\begin{itemize}
+\item HTTPS primary protocol for secure mode operations, MQTT message-based interfaces for asynchronous data exchange.
+\item Transport Layer Security is used to encrypt all communication between system components.
+\item All systems is assigned a unique certificate issued by the Arrowhead Certificate Authority (CA).
+\item Registered and approved consumers or producers can invoke a service, system validates arrowheadTokens before executing any service.
+\end{itemize}
+
+For Arrowhead certificate profile
+see github.com/eclipse-arrowhead/documentation
+\color{black}
+
+
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{bibliography}
+
+\newpage
+
+\section{Revision History}
+\subsection{Amendments}
+
+\color{red}
+Revision history and Quality assurance as per examples below
+\color{black}
+
+\noindent\begin{tabularx}{\textwidth}{| p{1cm} | p{3cm} | p{2cm} | X | p{4cm} |} \hline
+\rowcolor{gray!33} No. & Date & Version & Subject of Amendments & Author \\ \hline
+
+1 & 2020-12-05 & \arrowversion & & Tanyi Szvetlin \\ \hline
+2 & 2021-07-14 & \arrowversion & Minor updates & Jerker Delsing \\ \hline
+3 & 2022-01-12 & \arrowversion & Minor updates & Jerker Delsing \\ \hline
+\end{tabularx}
+
+\subsection{Quality Assurance}
+
+\noindent\begin{tabularx}{\textwidth}{| p{1cm} | p{3cm} | p{2cm} | X |} \hline
+\rowcolor{gray!33} No. & Date & Version & Approved by \\ \hline
+
+1 & 2022-01-10 & \arrowversion  &  \\ \hline
+
+\end{tabularx}
+
+\end{document}
